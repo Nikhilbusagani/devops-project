@@ -42,10 +42,12 @@ jobs:
           key: ${{ secrets.EC2_KEY }}
           port: 22
           debug: true
+          script_stop: true
           script: |
+            echo "Connected to EC2"
             whoami
             pwd
-            cd ~/devops-project
+            cd /home/ubuntu/devops-project
             docker compose pull
             docker compose down
             docker compose up -d
